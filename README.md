@@ -1,51 +1,181 @@
-# Smart Intrusion Detection System
+# SecureVision – Smart Intrusion Detection System
 
-This is a starter application integrating the existing YuNet/SFace face-recognition workflow with a FastAPI dashboard.
+**An intelligent, computer-vision-based security application for detecting and monitoring unknown individuals using facial recognition technology.**
 
-## Important: add your existing model and owner files
+SecureVision is a Smart Intrusion Detection System that integrates facial detection and recognition using OpenCV's YuNet and SFace models with a web-based dashboard powered by FastAPI.
 
-The ZIP does not include your locally stored model/biometric files. Copy these from your existing project into this project:
+The system is designed to identify a registered owner, detect unfamiliar individuals, trigger security alerts, and maintain records of detected intrusion events.
 
-- `intrusion_models/yunet.onnx`
-- `intrusion_models/sface.onnx`
-- `intrusion_data/owner_face.npy`
+---
 
-Do not share `owner_face.npy`; it contains biometric information.
+## Project Overview
 
-## Setup on Windows
+SecureVision combines computer vision, facial recognition, automated alerts, and a web-based monitoring interface to provide a computer-based security solution.
 
-1. Install Python 3.10 or later.
-2. Open PowerShell in this project folder.
-3. Create and activate a virtual environment:
+The application uses a webcam connected to the host computer to monitor its surroundings. Detected faces are processed and compared against the registered owner's facial data. When an unknown individual is detected, the system can generate an alert and retain evidence locally.
 
-   `py -m venv .venv`
+## Key Features
 
-   `.\.venv\Scripts\Activate.ps1`
+- **Facial Detection:** Uses the YuNet deep-learning model to detect faces from webcam frames.
+- **Facial Recognition:** Uses the SFace model to generate facial embeddings and compare detected faces against the registered owner.
+- **Owner Registration:** Supports registration and storage of the owner's facial recognition data.
+- **Unknown-Person Detection:** Identifies faces that do not sufficiently match the registered owner.
+- **Automated Alarm:** Triggers an audible warning through the Windows PC speaker when an unknown person is detected.
+- **Web-Based Dashboard:** Provides an interface for monitoring and managing security-related information.
+- **Evidence Management:** Supports local storage of intrusion-related evidence.
+- **Activity History:** Maintains records of security events.
+- **Notifications:** Includes notification functionality, with external delivery dependent on provider configuration.
+- **Cloud Backup:** Supports optional cloud evidence uploads when the required credentials are configured.
+- **Theme Management:** Provides dashboard theme switching.
 
-4. Install packages:
+## Technologies Used
 
-   `python -m pip install -r requirements.txt`
+| Technology | Purpose |
+|---|---|
+| Python | Core application development |
+| FastAPI | Backend and web application |
+| OpenCV | Computer vision and image processing |
+| YuNet | Facial detection |
+| SFace | Facial recognition |
+| NumPy | Numerical operations and facial embeddings |
+| HTML | Dashboard structure |
+| CSS | Dashboard styling |
+| JavaScript | Dashboard interactions |
+| SQLite | Local database storage |
+| Git & GitHub | Version control and project hosting |
 
-5. Copy `.env.example` to `.env` and set a strong `DASHBOARD_PASSWORD` and a long random `SESSION_SECRET`.
-6. Confirm that the three model/owner files listed above are in the correct folders.
-7. Run:
+## Project Structure
 
-   `python run.py`
+```text
+SecureVision-Intrusion-System/
+│
+├── app/
+│   ├── __init__.py
+│   ├── alarm.py
+│   ├── api.py
+│   ├── camera_service.py
+│   ├── cloud_backup.py
+│   ├── database.py
+│   ├── evidence_manager.py
+│   ├── intrusion_monitor.py
+│   ├── notifications.py
+│   └── vision_engine.py
+│
+├── intrusion_models/
+│   ├── yunet.onnx
+│   └── sface.onnx
+│
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   ├── images/
+│   └── js/
+│       ├── dashboard.js
+│       ├── notifications.js
+│       ├── owner.js
+│       └── people.js
+│
+├── templates/
+│   ├── activity.html
+│   ├── dashboard.html
+│   ├── evidence.html
+│   ├── forgot_password.html
+│   ├── history.html
+│   ├── login.html
+│   ├── notifications.html
+│   ├── owner.html
+│   ├── people.html
+│   ├── recognition.html
+│   ├── reports.html
+│   ├── reset_password.html
+│   └── settings.html
+│
+├── .env.example
+├── .gitignore
+├── README.md
+├── requirements.txt
+└── run.py
+```
 
-8. Browse to `http://127.0.0.1:8000`.
+*Note: Runtime-generated data, including the local database and registered owner's biometric information, is not included in the public repository.*
 
-## Current scope and limitations
+## Installation and Setup
 
-- The recognition engine currently checks the largest detected face in a frame and compares it with the registered owner embedding.
-- Adding a name in the users database does not enrol that person's face. Multi-person face enrolment/gallery management is not implemented.
-- SMS, email and S3 uploads require valid provider credentials in `.env`.
-- Local evidence is retained if cloud upload is not configured or fails.
-- Camera monitoring runs on the computer hosting this application. The host computer must remain powered on with the webcam connected.
-- The included dashboard password login is a basic prototype. Do not expose the development server to the public internet. Before remote deployment, add CSRF protection, robust account management, HTTPS, rate limiting, secure secrets management, and review the privacy/legal requirements for biometric processing.
-- A physical siren requires compatible hardware and a separate hardware controller; the included alarm uses the Windows PC speaker.
+### Requirements
 
-## Troubleshooting
+- Windows 10 or Windows 11
+- Python 3.10 or later
+- A built-in or connected webcam
+- Git (for cloning the repository)
 
-- If OpenCV cannot open the camera, close other apps using the webcam and check Windows camera permissions.
-- If `cv2.FaceDetectorYN` or `cv2.FaceRecognizerSF` is missing, ensure `opencv-contrib-python` is installed in the active environment and remove conflicting OpenCV packages.
-- If the owner is incorrectly classified, test lighting and camera quality and validate the original owner registration and threshold before changing the threshold.
+### 1. Clone the Repository
+
+Open PowerShell or Git Bash and run:
+
+```bash
+git clone https://github.com/LesediM20/SecureVision-Intrusion-System.git
+```
+
+Navigate into the project directory:
+
+```bash
+cd SecureVision-Intrusion-System
+```
+
+### 2. Create a Virtual Environment
+
+```bash
+py -m venv .venv
+```
+
+Activate it:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 3. Install Dependencies
+
+```bash
+python -m pip install --upgrade pip
+```
+
+Install the required packages:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure Environment Variables
+
+Create a copy of `.env.example` and name it `.env`.
+
+Configure the required environment variables, including:
+
+- `DASHBOARD_PASSWORD`
+- `SESSION_SECRET`
+
+Use a strong dashboard password and a long, randomly generated session secret.
+
+Do not upload your `.env` file to GitHub.
+
+### 5. Configure Owner Registration
+
+The application requires the registered owner's facial data for recognition.
+
+The owner registration file is stored locally:
+
+```text
+intrusion_data/owner_face.npy
+```
+
+This file contains biometric information and must not be shared publicly or committed to GitHub.
+
+Register the owner using the application's supported owner-registration functionality.
+
+### 6. Verify the Recognition Models
+
+The repository includes the following pre-trained models:
+
+```text
+intrusion_models/yun

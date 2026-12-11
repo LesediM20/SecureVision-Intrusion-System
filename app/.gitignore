@@ -1,0 +1,39 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+.venv/
+env/
+SecureVision_Upgrade_Patch/
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# SQLite databases and database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Sensitive application data
+intrusion_data/
+evidence/
+uploads/
+
+# Logs
+*.log
+logs/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
